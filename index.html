@@ -35,14 +35,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Cairo:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media = 'all'"
     />
     <noscript
       ><link
-        href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Cairo:wght@300;400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap"
         rel="stylesheet"
     /></noscript>
     <link
@@ -62,7 +62,7 @@
 
     <style>
       html.dark-mode-pending body {
-        background-color: #15100a !important;
+        background-color: #150b1d !important;
       }
 
       * {
@@ -103,7 +103,7 @@
           rgba(21, 12, 5, 0.82) 100%
         );
         --badge-kada: #b6904f;
-        --badge-cake-large: #ac4f68;
+        --badge-cake-small: #ac4f68;
         --badge-cake-small: #7a5aa0;
         --badge-food: #8a4526;
         --star-color: #d9ab4c;
@@ -114,8 +114,8 @@
         --radius-md: 14px;
         --radius-lg: 22px;
         --radius-xl: 30px;
-        --font-heading: "Noto Kufi Arabic", sans-serif;
-        --font-body: "Cairo", sans-serif;
+        --font-heading: "Noto Naskh Arabic", "Noto Sans Arabic", serif;
+        --font-body: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
         --kilim: conic-gradient(
           from 45deg at 50% 50%,
           var(--copper) 0 25%,
@@ -724,8 +724,8 @@
       .badge-kada {
         background: var(--badge-kada);
       }
-      .badge-cake-large {
-        background: var(--badge-cake-large);
+      .badge-cake-small {
+        background: var(--badge-cake-small);
       }
       .badge-cake-small {
         background: var(--badge-cake-small);
@@ -1144,6 +1144,7 @@
         opacity: 1;
         transform: translateY(0);
       }
+
 
       @media (prefers-reduced-motion: reduce) {
         *,
@@ -1622,6 +1623,186 @@
           font-size: 1.7rem;
         }
       }
+
+      /* ===================================================
+         REDESIGN — plum & raspberry (from the Ser Sweet logo)
+      =================================================== */
+      :root {
+        --bg-primary: #fcf9fd;
+        --bg-secondary: #f4ecf7;
+        --bg-card: #ffffff;
+        --bg-nav: rgba(252, 249, 253, 0.88);
+        --text-primary: #2b1538;
+        --text-secondary: #5b4468;
+        --text-muted: #85739a;
+        --accent: #c4208a;
+        --accent-dark: #8f1566;
+        --accent-light: rgba(196, 32, 138, 0.09);
+        --plum: #4b2370;
+        --plum-deep: #2a0f45;
+        --copper: #c4208a;
+        --border-color: #eadff0;
+        --shadow-sm: 0 1px 2px rgba(43, 21, 56, 0.05), 0 4px 14px rgba(43, 21, 56, 0.05);
+        --shadow-md: 0 8px 28px rgba(43, 21, 56, 0.1);
+        --shadow-lg: 0 18px 44px rgba(43, 21, 56, 0.16);
+        --badge-kada: #8a5a12;
+        --badge-cake-small: #a31d73;
+        --badge-cake-small: #5b2f8f;
+        --badge-food: #2f6b4f;
+        --radius-md: 12px;
+        --radius-lg: 18px;
+      }
+      .dark-mode {
+        --bg-primary: #150b1d;
+        --bg-secondary: #1d1028;
+        --bg-card: #231430;
+        --bg-nav: rgba(21, 11, 29, 0.9);
+        --text-primary: #f6eefa;
+        --text-secondary: #cbb6d8;
+        --text-muted: #9a86ab;
+        --accent: #e24aa9;
+        --accent-dark: #c4208a;
+        --accent-light: rgba(226, 74, 169, 0.14);
+        --border-color: #36214a;
+      }
+      body { font-family: var(--font-body); line-height: 1.75; }
+      h1, h2, h3, h4 { font-family: var(--font-heading); }
+
+      /* nav */
+      .navbar { height: 72px; box-shadow: none; }
+      .navbar.scrolled { height: 62px; border-bottom-color: var(--border-color); box-shadow: var(--shadow-sm); }
+      .nav-logo-mark { box-shadow: 0 0 0 1px var(--border-color); }
+      .nav-logo-text {
+        font-family: var(--font-heading);
+        font-weight: 700;
+        font-size: 1.5rem;
+        background: none;
+        color: var(--plum);
+        -webkit-text-fill-color: currentColor;
+      }
+      .dark-mode .nav-logo-text { color: var(--text-primary); }
+      .nav-links a { border-radius: 10px; font-weight: 500; }
+
+      /* hero */
+      .hero {
+        background: var(--plum-deep);
+        background-attachment: scroll;
+        min-height: 0;
+        padding: 130px 28px 120px;
+        display: block;
+        position: relative;
+        margin-bottom: 40px;
+      }
+      .hero::before {
+        background:
+          radial-gradient(60% 80% at 15% 20%, rgba(196, 32, 138, 0.28), transparent 70%),
+          radial-gradient(50% 60% at 90% 90%, rgba(120, 70, 190, 0.35), transparent 70%);
+      }
+      .hero::after { display: none; }
+      .hero-inner {
+        position: relative; z-index: 2;
+        max-width: 1180px; margin: 0 auto;
+        display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center;
+      }
+      .hero-content { text-align: start; max-width: none; animation: none; }
+      .hero-content .tagline { color: #f3b4de; font-size: 1.05rem; font-weight: 500; opacity: 1; margin-bottom: 6px; }
+      .hero-content h1 {
+        font-family: "Dancing Script", "Brush Script MT", "Segoe Script", "Snell Roundhand", cursive;
+        font-style: italic; font-weight: 400;
+        font-size: clamp(3.6rem, 8vw, 6rem);
+        line-height: 1.05; margin-bottom: 22px; letter-spacing: 0;
+        text-shadow: none; direction: ltr; text-align: start;
+        background: linear-gradient(90deg, #fff 30%, #f6b8e1);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      html[dir="rtl"] .hero-content h1 { text-align: right; }
+      .hero-content p.hero-lead {
+        font-size: 1.08rem; font-weight: 400; opacity: .9; line-height: 2;
+        max-width: 30em; margin: 0 0 34px; color: #eee0f6;
+      }
+      .hero-buttons { justify-content: flex-start; }
+      .btn { border-radius: 12px; padding: 14px 30px; font-weight: 600; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+      .btn-primary { background: var(--accent); border-color: var(--accent); box-shadow: 0 6px 20px rgba(196, 32, 138, .35); }
+      .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(196, 32, 138, .45); }
+      .btn-outline { background: transparent; border-color: rgba(255,255,255,.35); backdrop-filter: none; }
+      .btn-outline:hover { background: rgba(255,255,255,.1); transform: translateY(-2px); }
+
+      .hero-photos { position: relative; aspect-ratio: 1 / 1; max-width: 520px; width: 100%; margin-inline: auto; }
+      .hero-photos .hp {
+        position: absolute; object-fit: cover; border-radius: 20px;
+        box-shadow: 0 24px 50px rgba(0,0,0,.4); border: 4px solid rgba(255,255,255,.92);
+      }
+      .hp-1 { width: 62%; height: 62%; top: 0; right: 0; transform: rotate(3deg); }
+      .hp-2 { width: 50%; height: 50%; bottom: 0; right: 4%; transform: rotate(-4deg); }
+      .hp-3 { width: 50%; height: 44%; bottom: 8%; left: 0; transform: rotate(2deg); }
+      .hero .hero-logo-circle {
+        position: absolute; top: 46%; left: 30%; width: 104px; height: 104px; margin: 0;
+        animation: none; box-shadow: 0 10px 30px rgba(0,0,0,.35), 0 0 0 5px rgba(255,255,255,.2); z-index: 3;
+      }
+      .hero-drip { position: absolute; left: 0; bottom: -69px; width: 100%; height: 70px; fill: var(--accent); z-index: 3; display: block; }
+      .hero::after { display: none; }
+
+      /* menu section */
+      .section { padding: 72px 24px 96px; }
+      .section-header { margin-bottom: 36px; }
+      .section-title { font-family: var(--font-heading); font-weight: 700; font-size: clamp(2rem, 4vw, 2.6rem); margin-bottom: 0; }
+      .section-header .section-title::after { width: 56px; height: 4px; margin: 14px auto 0; border-radius: 4px; background: var(--accent); opacity: 1; }
+
+      .filter-buttons { gap: 8px; margin-bottom: 40px; position: sticky; top: 72px; z-index: 50; padding: 10px 0; background: color-mix(in srgb, var(--bg-primary) 92%, transparent); backdrop-filter: blur(10px); }
+      .filter-btn { border-radius: 10px; font-weight: 500; padding: 9px 22px; font-size: .92rem; }
+      .filter-btn:hover { transform: none; background: var(--accent-light); }
+      .filter-btn.active { background: var(--plum); border-color: var(--plum); color: #fff; box-shadow: none; }
+      .dark-mode .filter-btn.active { background: var(--accent); border-color: var(--accent); }
+
+      /* cards */
+      .product-grid { gap: 24px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+      .product-card { border-radius: 16px; box-shadow: var(--shadow-sm); }
+      .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--border-color); }
+      .product-card-img { height: auto; aspect-ratio: 4 / 3; background: var(--bg-secondary); }
+      .product-card-img::before { background: linear-gradient(0deg, rgba(0,0,0,.12), transparent 40%); }
+      .category-badge { top: 12px; right: 12px; border-radius: 8px; font-weight: 600; font-size: .72rem; padding: 5px 11px; backdrop-filter: none; box-shadow: none; }
+      .product-card-body { padding: 18px 20px 20px; gap: 6px; }
+      .product-card-body h3 { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; }
+      .product-desc { font-size: .88rem; line-height: 1.75; color: var(--text-secondary); }
+      .product-card-footer { border-top: 1px solid var(--border-color); }
+      .product-price { font-family: var(--font-body); font-size: 1.2rem; font-weight: 700; color: var(--accent); }
+      .order-wa-btn { border-radius: 10px; font-weight: 600; }
+
+      /* footer */
+      .footer { background: var(--plum-deep); }
+      .footer::before { background: none; height: 4px; background: var(--accent); opacity: 1; }
+      .footer-logo { font-family: var(--font-heading); }
+
+      @media (max-width: 860px) {
+        .hero { padding: 108px 20px 100px; }
+        .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+        .hero-photos { max-width: 380px; order: -1; }
+        .hero .hero-logo-circle { width: 84px; height: 84px; }
+        .filter-buttons { top: 62px; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-inline: 4px; scrollbar-width: none; }
+        .filter-buttons::-webkit-scrollbar { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+      /* mobile: 2 columns */
+      @media (max-width: 640px) {
+        .section { padding: 48px 14px 80px; }
+        .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .product-card { border-radius: 14px; }
+        .product-card:hover { transform: none; }
+        .product-card-img { aspect-ratio: 1 / 1; }
+        .category-badge { top: 8px; right: 8px; font-size: .64rem; padding: 4px 8px; }
+        .product-card-body { padding: 12px 12px 14px; gap: 4px; }
+        .product-card-body h3 { font-size: 1rem; line-height: 1.45; }
+        .product-card-footer { margin-top: 6px; padding-top: 8px; }
+        .product-price { font-size: 1rem; }
+        .order-wa-btn { margin-top: 10px; padding: 9px 6px; font-size: .8rem; }
+      }
+      .product-card-body h3 { color: var(--text-primary); }
+      .section-title { color: var(--text-primary); }
+      .dark-mode .product-card { background: var(--bg-card); border-color: var(--border-color); }
+      .dark-mode .navbar { background: var(--bg-nav); }
+      .dark-mode .btn-primary { background: var(--accent); border-color: var(--accent); }
+      .dark-mode .hero { background: #12081a; }
+      .dark-mode .footer { background: #10081a; }
     </style>
   </head>
 
@@ -1633,7 +1814,7 @@
       role="navigation"
       aria-label="ناڤیگەیشنی سەرەکی"
     >
-      <a href="#home" class="nav-logo" aria-label="Ser Sweet - سەرەتا">
+      <a href="#home" class="nav-logo" aria-label="Ser Sweet - دەسپێک">
         <div class="nav-logo-mark">
           <img src="assets/logo.jpg" alt="Ser Sweet Logo" />
         </div>
@@ -1641,7 +1822,7 @@
       </a>
 
       <ul class="nav-links" id="navLinks" role="menubar">
-        <li role="none"><a href="#home" role="menuitem">سەرەتا</a></li>
+        <li role="none"><a href="#home" role="menuitem">دەسپێک</a></li>
         <li role="none"><a href="#menu" role="menuitem">مینیو</a></li>
       </ul>
 
@@ -1667,37 +1848,42 @@
 
     <!-- HERO -->
     <section class="hero" id="home">
-      <div class="hero-content">
-        <div class="hero-badge">★ تاما ڕەسەن، دروستکریا مالێ ★</div>
-        <div class="hero-logo-circle">
-          <img src="assets/logo.jpg" alt="Ser Sweet Logo" />
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="tagline">بخێرهاتی بۆ</p>
+          <h1>Ser Sweet</h1>
+          <p class="hero-lead">
+            ژ کادا و کێکان بگرە هەتا خوارنێن جۆراوجۆر، ب تامەکا بێهەڤتا، هەمی ڕۆژان بەرهەڤە بۆ تە.
+          </p>
+          <div class="hero-buttons">
+            <a href="#menu" class="btn btn-primary">بینینی مینیو</a>
+            <a href="https://wa.me/9647507532825" class="btn btn-outline" target="_blank" rel="noopener">داخوازکرن ب ڕێکا وەتساپێ</a>
+          </div>
         </div>
-        <p class="tagline">بخێرهاتی بۆ</p>
-        <h1>Ser Sweet</h1>
-        <p>
-          ژ کادا و کێکان بگرە هەتا خوارنێن جۆراوجۆر ب تامەکا بێهەڤتای هەمی ڕۆژان
-          بەرهەڤە بۆ تە
-        </p>
-        <div class="hero-buttons">
-          <a href="#menu" class="btn btn-primary">بینینی مینیو</a>
+        <div class="hero-photos" aria-hidden="true">
+          <img class="hp hp-1" src="assets/Kadaa.jpg" alt="" />
+          <img class="hp hp-2" src="assets/Kek chocolate.jpg" alt="" />
+          <img class="hp hp-3" src="assets/Mansafa Goshtii.jpg" alt="" />
+          <div class="hero-logo-circle"><img src="assets/logo.jpg" alt="Ser Sweet Logo" /></div>
         </div>
       </div>
+      <svg class="hero-drip" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H1200V18C1180 18 1176 44 1160 44C1144 44 1142 18 1118 18C1098 18 1096 56 1078 56C1060 56 1060 18 1030 18C1004 18 1002 36 986 36C970 36 968 18 936 18C908 18 906 62 888 62C870 62 868 18 830 18C800 18 798 40 782 40C766 40 764 18 726 18C694 18 692 52 674 52C656 52 654 18 612 18C582 18 580 34 566 34C552 34 548 18 510 18C478 18 476 58 458 58C440 58 438 18 396 18C366 18 364 38 350 38C336 38 332 18 292 18C262 18 260 48 244 48C228 48 226 18 184 18C154 18 152 36 138 36C124 36 120 18 84 18C56 18 54 54 38 54C22 54 20 18 0 18Z"/>
+      </svg>
     </section>
 
     <!-- MENU / PRODUCTS -->
     <section class="section" id="menu">
       <div class="section-header animate-on-scroll">
-        <span class="section-label">مینیووا مە</span><br />
-        <h2 class="section-title">شیرینی و خوارن</h2>
+                <h2 class="section-title">شیرینی و خوارن</h2>
       </div>
 
       <!-- Category Filter Buttons -->
       <div class="filter-buttons animate-on-scroll" id="filterButtons">
-        <button class="filter-btn active" data-filter="all">هەموو</button>
-        <button class="filter-btn" data-filter="kada">کادە</button>
-        <button class="filter-btn" data-filter="cake-large">کێک مەزن</button>
-        <button class="filter-btn" data-filter="cake-small">کێک بچیک</button>
+        <button class="filter-btn active" data-filter="all">هەمی</button>
         <button class="filter-btn" data-filter="food">خوارن</button>
+        <button class="filter-btn" data-filter="kada">کادە</button>
+        <button class="filter-btn" data-filter="cake-small">کێک</button>
       </div>
 
       <!-- Products Grid -->
@@ -1728,9 +1914,7 @@
         <div class="footer-column">
           <h4>پەیوەندی</h4>
           <ul>
-            <li>
-              <span><i class="fas fa-map-marker-alt"></i>هەولێر، کوردستان</span>
-            </li>
+        
 
             <li>
               <a href="tel:07507532825">
@@ -1778,7 +1962,6 @@
         <div class="product-modal-body">
           <span class="modal-category-label" id="modalCategory"></span>
           <h2 class="modal-product-name" id="modalName"></h2>
-          <p class="modal-product-desc" id="modalDesc"></p>
           <hr class="modal-divider" />
           <div class="modal-price-row" id="modalPriceRow"></div>
           <a
@@ -1791,7 +1974,7 @@
               class="fab fa-whatsapp"
               style="margin-left: 9px; font-size: 1.1rem"
             ></i
-            >داواکرن ب ڕێکا وەتساپێ</a
+            >داخوازکرن ب ڕێکا وەتساپێ</a
           >
         </div>
       </div>
@@ -1813,26 +1996,26 @@
         "use strict";
 
         const CAT_LABELS = {
-          kada: "کادا",
-          "cake-large": "کێکی گەورە",
+          kada: "کادە",
+          "cake-small": "کێکی گەورە",
           "cake-small": "کێکی بچووک",
           food: "خواردن",
         };
         const CAT_BADGE = {
           kada: "badge-kada",
-          "cake-large": "badge-cake-large",
+          "cake-small": "badge-cake-small",
           "cake-small": "badge-cake-small",
           food: "badge-food",
         };
         const CAT_ICON = {
           kada: "fa-cookie-bite",
-          "cake-large": "fa-birthday-cake",
+          "cake-small": "fa-birthday-cake",
           "cake-small": "fa-birthday-cake",
           food: "fa-utensils",
         };
         const CAT_COLOR = {
           kada: "#c9a05a",
-          "cake-large": "#c9738a",
+          "cake-small": "#c9738a",
           "cake-small": "#9a6ec9",
           food: "#a3542f",
         };
@@ -1849,33 +2032,29 @@
           // ---- کادا ----
           {
             id: 1,
-            image: "https://images.unsplash.com/photo-1598110750624-207050c4f28c?w=600&q=80",
+            image: "assets/Kadaa.jpg",
             name: "کادا جوزا هیندی",
-            desc: "کادایەکا نازک و کڕۆچک ب جوزا هیندی هاتیە خەملاندن.",
             category: "kada",
             price: 15000,
           },
           {
             id: 2,
-            image: "https://images.unsplash.com/photo-1598110750624-207050c4f28c?w=600&q=80",
+            image: "assets/Kadaa.jpg",
             name: "کادا فستەق",
-            desc: "کادایا تایبەت ب فستەقێن سووری یێن تازە، تامەکا ب هێز و شیرین.",
             category: "kada",
             price: 30000,
           },
           {
             id: 3,
-            image: "https://images.unsplash.com/photo-1598110750624-207050c4f28c?w=600&q=80",
+            image: "assets/Kadaa.jpg",
             name: "کادا جوز",
-            desc: "کادایا کلاسیک ب جوزان، ژ دەرڤە کڕۆچک و ژ ناڤدا نەرم.",
             category: "kada",
             price: 18000,
           },
           {
             id: 4,
-            image: "https://images.unsplash.com/photo-1598110750624-207050c4f28c?w=600&q=80",
+            image: "assets/Kadaa.jpg",
             name: "کادا خورمە",
-            desc: "کادایەکا نەرم پرکری ژ خورمایان، شیرینیەکا سروشتی.",
             category: "kada",
             price: 12000,
           },
@@ -1883,289 +2062,246 @@
           // ---- کێکی گەورە ----
           {
             id: 5,
-            image: "https://images.unsplash.com/photo-1562210111-1079e70cba60?w=600&q=80",
+            image: "assets/Keka Sada.jpg",
             name: "کێک سادە",
-            desc: "کێکەکا سادە و نەرم، گونجایە بۆ هەمی هەلکەفتان.",
-            category: "cake-large",
+            category: "cake-small",
             price: 10000,
           },
           {
             id: 6,
-            image: "https://images.unsplash.com/photo-1517427294546-5aa121f68e8a?w=600&q=80",
+            image: "assets/Kek chocolate.jpg",
             name: "کێک شوکولاتە",
-            desc: "کێکەکا مەزن و پر شوکولاتە و نەرم.",
-            category: "cake-large",
+            category: "cake-small",
             price: 15000,
-          },
-          {
-            id: 7,
-            image: "https://images.unsplash.com/photo-1557308536-ee471ef2c390?w=600&q=80",
-            name: "کێک ب شێوازێن دی",
-            desc: "کێکەکا مەزن ب شێوازەکێ تایبەت، گونجایە بۆ ئاهەنگ و هەلکەفتان.",
-            category: "cake-large",
-            priceLabel: "18,000 - 25,000",
           },
 
           // ---- کێکی بچووک ----
           {
             id: 8,
-            image: "https://images.unsplash.com/photo-1746888151121-1002113ed286?w=600&q=80",
+            image: "assets/Traliçe kek.jpg",
             name: "کێک ترالیچە",
-            desc: "کێکەکا بچووک یا ترالیچە (یان تیرامیسوو)، ب تاما قەهوێ و گەلەک نەرم.",
             category: "cake-small",
             price: 2500,
           },
           {
             id: 9,
-            image: "https://images.unsplash.com/photo-1517427294546-5aa121f68e8a?w=600&q=80",
-            name: "کێک شوکولاتە (بچووک)",
-            desc: "پارچەکا بچووک یا کێکا شوکولاتێ بۆ تامکرنەکا لەزگین.",
+            image: "assets/Kek chocolate ya mazn.jpg",
+            name: "کێک شوکولاتە",
             category: "cake-small",
             price: 2000,
           },
           {
             id: 10,
-            image: "https://images.unsplash.com/photo-1562210111-1079e70cba60?w=600&q=80",
-            name: "کێک لۆتەس",
-            desc: "کێکەکا بچووک ب تاما بسکلیتێن لۆتەس.",
+            image: "assets/کێک لوتوس.jpg",
+            name: "کێک لوتوس",
             category: "cake-small",
             price: 2500,
-          },
-          {
-            id: 11,
-            image: "https://images.unsplash.com/photo-1557308536-ee471ef2c390?w=600&q=80",
-            name: "کێک ب کرێمێ خەملاندی",
-            desc: "کێکەکا بچووک هاتیە خەملاندن ب کرێما تایبەت.",
-            category: "cake-small",
-            price: 4500,
           },
 
           // ---- خواردن ----
           {
             id: 12,
-            image: "https://images.unsplash.com/photo-1634324092526-91f5e878b72f?w=600&q=80",
+            image: "assets/Ma7shii mrishke o goshti.jpg",
             name: "محشی گوشت",
-            desc: "سەوزەیا پڕکری ژ برنج و گوشتێ هاڕی، ب تامەکا تایبەت.",
             category: "food",
             price: 20000,
           },
           {
             id: 13,
-            image: "https://images.unsplash.com/photo-1634324092526-91f5e878b72f?w=600&q=80",
+            image: "assets/Ma7shii mrishke o goshti.jpg",
             name: "محشی مریشک",
-            desc: "سەوزەیا پڕکری ژ برنج و گوشتێ مریشکێ.",
             category: "food",
             price: 15000,
           },
           {
             id: 14,
-            image: "https://images.unsplash.com/photo-1634324092526-91f5e878b72f?w=600&q=80",
+            image: "assets/دانقوت گوشت.jpg",
             name: "دانقوت گوشت",
-            desc: "خوارنەکا کەلەپووری ب برنج و گوشتێ ب تام.",
             category: "food",
             price: 25000,
           },
           {
             id: 15,
-            image: "https://images.unsplash.com/photo-1634324092526-91f5e878b72f?w=600&q=80",
+            image: "assets/دانقوت مریشک.jpg",
             name: "دانقوت مریشک",
-            desc: "خوارنەکا کەلەپووری ب برنج و مریشکێ ب تام.",
             category: "food",
             price: 20000,
           },
           {
             id: 16,
-            image: "https://images.unsplash.com/photo-1634324092526-91f5e878b72f?w=600&q=80",
+            image: "assets/Mansafa Goshtii.jpg",
             name: "منسف گوشت",
-            desc: "خوارنەکا کەلەپووری ژ برنج و گوشتی دگەل سۆسا مەستێ.",
             category: "food",
             price: 25000,
           },
           {
             id: 17,
-            image: "https://images.unsplash.com/photo-1634324092526-91f5e878b72f?w=600&q=80",
+            image: "assets/Mansafa Mrishk.jpg",
             name: "منسف مریشک",
-            desc: "خوارنەکا کەلەپووری ژ برنج و مریشکێ دگەل سۆسا مەستێ.",
             category: "food",
             price: 20000,
           },
           {
             id: 18,
-            image: "https://images.unsplash.com/photo-1634324092526-91f5e878b72f?w=600&q=80",
+            image: "assets/Maqlob gosht.jpg",
             name: "مقلوب گوشت",
-            desc: "برنج و سەوزە و گوشت ب شێوازەکێ سەروژێر دهێتە ئینانە خوار.",
             category: "food",
             price: 20000,
           },
           {
             id: 19,
-            image: "https://images.unsplash.com/photo-1634324092526-91f5e878b72f?w=600&q=80",
+            image: "assets/Maqlooba mrishke.jpg",
             name: "مقلوب مریشک",
-            desc: "برنج و سەوزە و مریشک ب شێوازەکێ سەروژێر دهێتە ئینانە خوار.",
             category: "food",
             price: 18000,
           },
           {
             id: 20,
-            image: "https://images.unsplash.com/photo-1634324092526-91f5e878b72f?w=600&q=80",
+            image: "assets/Gvshk.jpg",
             name: "گڤشک گوشت",
-            desc: "خوارنەکا کەلەپووری ب برنج و گوشتی.",
             category: "food",
             price: 20000,
           },
           {
             id: 21,
-            image: "https://images.unsplash.com/photo-1634324092526-91f5e878b72f?w=600&q=80",
+            image: "assets/Gvshk.jpg",
             name: "گڤشک مریشک",
-            desc: "خوارنەکا کەلەپووری ب برنج و مریشکێ.",
             category: "food",
             price: 18000,
           },
           {
             id: 22,
-            image: "https://images.unsplash.com/photo-1634324092526-91f5e878b72f?w=600&q=80",
+            image: "assets/kotlkaa 7alabe.jpg",
             name: "کوتلک گوشت",
-            desc: "کوتلکێن برنجی پڕکری ژ گوشتێ هاڕی.",
             category: "food",
             price: 18000,
           },
           {
             id: 23,
-            image: "https://images.unsplash.com/photo-1634324092526-91f5e878b72f?w=600&q=80",
+            image: "assets/kotlkaa 7alabe.jpg",
             name: "کوتلک مریشک",
-            desc: "کوتلکێن برنجی پڕکری ژ گوشتێ مریشکێ.",
             category: "food",
             price: 15000,
           },
           {
             id: 24,
-            image: "https://images.unsplash.com/photo-1756137949633-8b7ee506580f?w=600&q=80",
+            image: "assets/Boraka.jpg",
             name: "بۆرەک گوشت",
-            desc: "١٥ دانێن بۆرەکێن کڕۆچک پڕکری ژ گوشتی.",
             category: "food",
             price: 16000,
           },
           {
             id: 25,
-            image: "https://images.unsplash.com/photo-1756137949633-8b7ee506580f?w=600&q=80",
+            image: "assets/Boraka.jpg",
             name: "بۆرەک مریشک",
-            desc: "١٥ دانێن بۆرەکێن کڕۆچک پڕکری ژ مریشکێ.",
             category: "food",
             price: 13000,
           },
           {
             id: 26,
-            image: "https://images.unsplash.com/photo-1756137949633-8b7ee506580f?w=600&q=80",
+            image: "assets/Boraka.jpg",
             name: "بۆرەک پەنیر",
-            desc: "١٥ دانێن بۆرەکێن کڕۆچک پڕکری ژ پەنیری.",
             category: "food",
             price: 14000,
           },
           {
             id: 27,
-            image: "https://images.unsplash.com/photo-1634324092526-91f5e878b72f?w=600&q=80",
+            image: "assets/Trshk.jpg",
             name: "کوتلک گوشت ترشک",
-            desc: "١٥ دانێن کوتلکێن گوشتی د ناڤ ئاڤگۆشتا ترش دا.",
             category: "food",
             price: 15000,
           },
           {
             id: 28,
-            image: "https://images.unsplash.com/photo-1634324092526-91f5e878b72f?w=600&q=80",
+            image: "assets/Trshk.jpg",
             name: "کوتلک مریشک ترشک",
-            desc: "١٥ دانێن کوتلکێن مریشکێ د ناڤ ئاڤگۆشتا ترش دا.",
             category: "food",
             price: 14000,
           },
           {
             id: 29,
-            image: "https://images.unsplash.com/photo-1559528896-c5310744cce8?w=600&q=80",
+            image: "assets/Bryani gosht.jpg",
             name: "بریانی گوشت",
-            desc: "برنجێ ب بێهن و تام دگەل گوشتێ ب تام.",
             category: "food",
             price: 25000,
           },
           {
             id: 30,
-            image: "https://images.unsplash.com/photo-1559528896-c5310744cce8?w=600&q=80",
+            image: "assets/Bryani Mrishk.jpg",
             name: "بریانی مریشک",
-            desc: "برنجێ ب بێهن و تام دگەل مریشکا ب تام.",
             category: "food",
             price: 20000,
           },
           {
             id: 31,
-            image: "https://images.unsplash.com/photo-1616401616927-3c81de22dfa8?w=600&q=80",
+            image: "assets/Mrishka frne.jpg",
             name: "مریشکا فرنیێ",
-            desc: "مریشکا برژتی د فرنیێ دا، کڕۆچک و ب بێهن و تام.",
             category: "food",
             price: 20000,
           },
           {
             id: 32,
-            image: "https://images.unsplash.com/photo-1634324092526-91f5e878b72f?w=600&q=80",
+            image: "assets/İpraxa goshti.jpg",
             name: "ئیپراخ گوشت",
-            desc: "پاڵکێن مێوێ پڕکری ژ برنج و گوشتی.",
             category: "food",
             price: 25000,
           },
           {
             id: 33,
-            image: "https://images.unsplash.com/photo-1634324092526-91f5e878b72f?w=600&q=80",
+            image: "assets/İpraxa mrishke.jpg",
             name: "ئیپراخ مریشک",
-            desc: "پاڵکێن مێوێ پڕکری ژ برنج و مریشکێ.",
             category: "food",
             price: 20000,
           },
           {
             id: 34,
-            image: "https://images.unsplash.com/photo-1634324092526-91f5e878b72f?w=600&q=80",
+            image: "assets/İpraxa Sadaa.jpg",
             name: "ئیپراخ سادە",
-            desc: "پاڵکێن مێوێ پڕکری ژ برنجێ سادە.",
             category: "food",
             price: 15000,
           },
           {
             id: 35,
-            image: "https://images.unsplash.com/photo-1756137949633-8b7ee506580f?w=600&q=80",
+            image: "assets/Mini Pizza.jpg",
             name: "مینی پیتزا",
-            desc: "٢٥ دانێن پیتزایێن بچووک، گونجایە بۆ کۆمبوونان.",
             category: "food",
             price: 20000,
           },
           {
             id: 36,
-            image: "https://images.unsplash.com/photo-1756137949633-8b7ee506580f?w=600&q=80",
+            image: "assets/Sawka gjnijii.jpg",
             name: "سەوک گژنیژ",
-            desc: "٢٥ دانێن سەوکێن کڕۆچک پڕکری ژ گژنیژێ.",
             category: "food",
             price: 15000,
           },
           {
             id: 37,
-            image: "https://images.unsplash.com/photo-1756137949633-8b7ee506580f?w=600&q=80",
+            image: "assets/Sawka Paniri.jpg",
             name: "سەوک پەنیر",
-            desc: "٢٥ دانێن سەوکێن کڕۆچک پڕکری ژ پەنیری.",
             category: "food",
             price: 18000,
           },
           {
             id: 38,
-            image: "https://images.unsplash.com/photo-1756137949633-8b7ee506580f?w=600&q=80",
+            image: "assets/Sawk mshaakal.jpg",
             name: "سەوک مشکل",
-            desc: "٢٥ دانێن سەوکێن کڕۆچک ب تێکەڵیا پڕکەران.",
             category: "food",
             price: 19000,
           },
           {
             id: 39,
-            image: "https://images.unsplash.com/photo-1756137949633-8b7ee506580f?w=600&q=80",
+            image: "assets/Sawka Qoradaa.jpg",
             name: "سەوک قوراد",
-            desc: "١٥ دانێن سەوکێن کڕۆچک ب تامەکا تایبەت.",
             category: "food",
             price: 15000,
           },
         ];
+
+        // shuffle products randomly on every page load
+for (let i = products.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [products[i], products[j]] = [products[j], products[i]];
+}
 
         // Format a price number with thousands separator + currency
         function fmtPrice(p) {
@@ -2194,6 +2330,7 @@
           htmlEl.classList.add("dark-mode");
           updateDarkIcon();
         }
+        htmlEl.classList.remove("dark-mode-pending");
 
         darkToggle.addEventListener("click", () => {
           isDark = !isDark;
@@ -2240,7 +2377,7 @@
               ? item.priceLabel + " د.ع"
               : fmtPrice(item.price);
             const waMsg = encodeURIComponent(
-              `سڵاڤ! ئەز دخوازم داواکاریەکێ بکەم بۆ:\n\n🍽️ ${item.name}\nجۆر: ${CAT_LABELS[item.category]}\nبها: ${priceText}\n\n${item.desc}`,
+              `سڵاڤ! ئەز دخوازم داواکاریەکێ بکەم بۆ:\n\n🍽️ ${item.name}\nجۆر: ${CAT_LABELS[item.category]}\nبها: ${priceText}`,
             );
             const waLink = `https://wa.me/9647507532825?text=${waMsg}`;
             card.innerHTML = `
@@ -2251,12 +2388,11 @@
               </div>
               <div class="product-card-body">
                 <h3>${item.name}</h3>
-                <p class="product-desc">${item.desc}</p>
                 <div class="product-card-footer">
                   <span class="product-price">${priceText}</span>
                 </div>
                 <a class="order-wa-btn" href="${waLink}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
-                  <i class="fab fa-whatsapp" style="margin-left:7px;font-size:1rem"></i>داواکردن</a>
+                  <i class="fab fa-whatsapp" style="margin-left:7px;font-size:1rem"></i>داخوازکرن</a>
               </div>`;
             frag.appendChild(card);
             cards.push(card);
@@ -2390,8 +2526,7 @@
         const modalBadge = document.getElementById("modalBadge");
         const modalCategory = document.getElementById("modalCategory");
         const modalName = document.getElementById("modalName");
-        const modalDesc = document.getElementById("modalDesc");
-        const modalPriceRow = document.getElementById("modalPriceRow");
+                const modalPriceRow = document.getElementById("modalPriceRow");
         const modalOrderBtn = document.getElementById("modalOrderBtn");
 
         function openModal(item) {
@@ -2403,7 +2538,6 @@
           modalBadge.textContent = CAT_LABELS[item.category];
           modalCategory.textContent = CAT_LABELS[item.category];
           modalName.textContent = item.name;
-          modalDesc.textContent = item.desc;
 
           const priceText = item.priceLabel
             ? item.priceLabel + " د.ع"
@@ -2411,7 +2545,7 @@
           modalPriceRow.innerHTML = `<span class="modal-price">${priceText}</span>`;
 
           const waMsg = encodeURIComponent(
-            `سڵاو! دەمەوێت داواکاری بکەم بۆ:\n\n🍽️ ${item.name}\nجۆر: ${CAT_LABELS[item.category]}\nنرخ: ${priceText}\n\n${item.desc}`,
+            `سڵاو! دەمەوێت داواکاری بکەم بۆ:\n\n🍽️ ${item.name}\nجۆر: ${CAT_LABELS[item.category]}\nنرخ: ${priceText}`,
           );
           modalOrderBtn.href = `https://wa.me/9647507532825?text=${waMsg}`;
 
